@@ -1,0 +1,35 @@
+data:
+  path: data/creditcard.csv
+  val_fraction: 0.2
+
+model:
+  fixed_params:
+    n_estimators: 100
+    verbose: -1
+
+search_space:
+  num_leaves:        {min: 10,  max: 100, type: int}
+  learning_rate:     {min: 0.01, max: 0.3, type: float}
+  min_child_samples: {min: 5,   max: 100, type: int}
+  max_depth:         {min: 3,   max: 12,  type: int}
+
+de:
+  pop_size: 10
+  F: 0.6
+  CR: 0.8
+  max_iter: 10
+  seed: 42
+
+grid:
+  num_leaves: [10, 30, 60, 100]
+  learning_rate: [0.01, 0.05, 0.1, 0.3]
+  min_child_samples: [5, 20, 50]
+  max_depth: [3, 6, 12]
+
+random:
+  n_iter: 100
+  seed: 42
+
+logging:
+  level: INFO
+  file: artifacts/run.log
